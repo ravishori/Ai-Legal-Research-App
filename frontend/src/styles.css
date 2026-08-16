@@ -1,0 +1,158 @@
+:root {
+  font-family: "Segoe UI", Georgia, serif;
+  color: #1c1916;
+  background: #f4f1ea;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: #6b3a1f;
+}
+
+.shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  border-bottom: 1px solid #d7cfc4;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #1c1916;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: #6b645c;
+}
+
+.hero h1,
+.document h1 {
+  margin-bottom: 0.4rem;
+}
+
+.search-form,
+.card,
+.document section {
+  background: #fffdf8;
+  border: 1px solid #e3d9cc;
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.hero-search input,
+.filters input,
+.filters select {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cfc4b6;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+button {
+  background: #6b3a1f;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+}
+
+.snippet,
+.full-text,
+.summary {
+  white-space: pre-wrap;
+}
+
+.full-text {
+  background: #f7f3ec;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.label {
+  display: block;
+  font-size: 0.78rem;
+  color: #6b645c;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hint,
+.error {
+  color: #6b645c;
+}
+
+.error {
+  color: #8a1f11;
+}
+
+.banner {
+  background: #efe3c6;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+}
+
+.stat {
+  font-size: 2rem;
+  margin: 0.2rem 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
