@@ -41,7 +41,7 @@ def fts_available(engine: Engine) -> bool:
 
 
 def index_document(db: Session, document: LegalDocument) -> None:
-    db.execute(text(f"DELETE FROM {FTS_TABLE} WHERE document_id = :id"), {"id": document.id})
+    remove_document(db, document.id)
     db.execute(
         text(
             f"""
@@ -68,6 +68,14 @@ def index_document(db: Session, document: LegalDocument) -> None:
             "document_text": document.document_text or "",
         },
     )
+
+
+def remove_document(db: Session, document_id: str) -> None:
+    db.execute(text(f"DELETE FROM {FTS_TABLE} WHERE document_id = :id"), {"id": document_id})
+
+
+def fts_row_count(db: Session) -> int:
+    return int(db.execute(text(f"SELECT count(*) FROM {FTS_TABLE}")).scalar() or 0)
 
 
 def rebuild_index(db: Session) -> int:

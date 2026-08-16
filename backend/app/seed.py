@@ -42,6 +42,7 @@ def seed(*, reset: bool = False) -> None:
             f"  Processed: {run.processed}\n"
             f"  Inserted: {run.inserted}\n"
             f"  Updated: {run.updated}\n"
+            f"  Skipped: {run.skipped}\n"
             f"  Duplicates: {run.duplicates}\n"
             f"  Failed: {run.failed}\n"
             f"  Status: {run.status}\n"

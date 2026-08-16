@@ -17,6 +17,8 @@ def sync_source_catalog(db: Session) -> list[Source]:
             adapter_name=adapter.__class__.__name__,
             adapter_version=adapter.adapter_version,
             access_method=adapter.access_method(),
+            base_url=adapter.base_url(),
+            enabled=adapter.enabled(),
             automated_access=adapter.automated_access(),
             notes=adapter.notes(),
         )

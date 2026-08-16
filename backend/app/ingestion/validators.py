@@ -1,32 +1,34 @@
 from __future__ import annotations
 
-from datetime import date
 from typing import Any
 
+from app.ingestion.errors import PipelineError
+from app.ingestion.stages import VALIDATE
 
-class ValidationError(ValueError):
-    pass
 
-
-def _parse_date(value: Any) -> date | None:
-    if value in (None, ""):
-        return None
-    if isinstance(value, date):
-        return value
-    return date.fromisoformat(str(value)[:10])
+class ValidationError(PipelineError):
+    def __init__(self, message: str, document_id: str | None = None) -> None:
+        super().__init__(VALIDATE, message, document_id=document_id)
 
 
 def validate_document(normalized: dict[str, Any]) -> dict[str, Any]:
-    if not normalized.get("source_document_id"):
+    """Reject incomplete records. Does not invent missing metadata."""
+    source_document_id = (normalized.get("source_document_id") or "").strip() or None
+    if not normalized.get("source_id"):
+        raise ValidationError("source_id is required", source_document_id)
+    if not source_document_id:
         raise ValidationError("source_document_id is required")
-    if not normalized.get("title"):
-        raise ValidationError("title is required")
+    if not (normalized.get("title") or "").strip():
+        raise ValidationError("title is required", source_document_id)
     if not (normalized.get("document_text") or "").strip():
-        raise ValidationError("document_text is required")
+        raise ValidationError("document_text is required", source_document_id)
     if not normalized.get("document_type"):
-        raise ValidationError("document_type is required")
+        raise ValidationError("document_type is required", source_document_id)
+    if not normalized.get("source_url"):
+        raise ValidationError("source_url is required for provenance", source_document_id)
+    if not normalized.get("content_hash"):
+        raise ValidationError("content_hash is required", source_document_id)
+    if normalized.get("source_id") == "sample" and not normalized.get("is_sample"):
+        raise ValidationError("sample source records must set is_sample=true", source_document_id)
 
-    data = dict(normalized)
-    data["date_of_judgment"] = _parse_date(data.get("date_of_judgment"))
-    data["date_of_order"] = _parse_date(data.get("date_of_order"))
-    return data
+    return dict(normalized)

@@ -6,7 +6,7 @@ from typing import Any
 
 
 def canonical_payload(normalized: dict[str, Any]) -> str:
-    """Hash normalized searchable content, not source provenance fields."""
+    """Canonical UTF-8 JSON of substantive fields (not provenance URLs)."""
     payload = {
         "title": normalized.get("title"),
         "document_type": normalized.get("document_type"),
@@ -21,5 +21,5 @@ def canonical_payload(normalized: dict[str, Any]) -> str:
 
 
 def content_hash(normalized: dict[str, Any]) -> str:
-    digest = hashlib.sha256(canonical_payload(normalized).encode("utf-8"))
-    return digest.hexdigest()
+    """Deterministic SHA-256 of canonical normalized content."""
+    return hashlib.sha256(canonical_payload(normalized).encode("utf-8")).hexdigest()

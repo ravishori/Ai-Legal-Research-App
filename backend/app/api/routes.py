@@ -7,8 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.db.session import get_engine
-from app.ingestion.adapters.registry import all_adapters, get_adapter
-from app.ingestion.adapters.stub import NotConnectedAdapterError
+from app.ingestion.adapters.registry import SourceRegistry
 from app.ingestion.pipeline import IngestionService
 from app.repositories.documents import DocumentRepository, SourceRepository
 from app.repositories.ingestion import IngestionRepository
@@ -145,13 +144,9 @@ def suggestions(q: str = "", db: Session = Depends(get_db)) -> SuggestionRespons
 def ingest_source(source_id: str, db: Session = Depends(get_db)) -> IngestionRunOut:
     sync_source_catalog(db)
     try:
-        adapter = get_adapter(source_id)
+        run = IngestionService(db).run(source_id)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-    if adapter.status() != "CONNECTED":
-        run = IngestionService(db).ingest_source(adapter)
-        return IngestionRunOut.model_validate(run)
-    run = IngestionService(db).ingest_source(adapter)
     return IngestionRunOut.model_validate(run)
 
 
@@ -159,12 +154,7 @@ def ingest_source(source_id: str, db: Session = Depends(get_db)) -> IngestionRun
 def ingest_all(db: Session = Depends(get_db)) -> list[IngestionRunOut]:
     sync_source_catalog(db)
     service = IngestionService(db)
-    runs = []
-    for adapter in all_adapters():
-        try:
-            runs.append(service.ingest_source(adapter))
-        except NotConnectedAdapterError:
-            runs.append(service.ingest_source(adapter))
+    runs = [service.run(source_id) for source_id in SourceRegistry.ids()]
     return [IngestionRunOut.model_validate(run) for run in runs]
 
 

@@ -25,6 +25,8 @@ class IngestionRepository:
         source = self.db.get(Source, run.source_id)
         if source is not None:
             source.last_ingestion_at = run.finished_at
+            if status in {"SUCCESS", "PARTIAL"}:
+                source.last_successful_sync = run.finished_at
         self.db.flush()
         return run
 
@@ -36,11 +38,13 @@ class IngestionRepository:
         document_id: str | None,
         error_type: str,
         error_message: str,
+        stage: str | None = None,
     ) -> IngestionError:
         error = IngestionError(
             run_id=run.id,
             source_id=source_id,
             document_id=document_id,
+            stage=stage or error_type.upper(),
             error_type=error_type,
             error_message=error_message[:4000],
         )

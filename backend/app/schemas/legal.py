@@ -13,8 +13,11 @@ class SourceOut(BaseModel):
     adapter_version: str
     access_method: str
     automated_access: bool
+    enabled: bool = False
+    base_url: str | None = None
     notes: str | None = None
     last_ingestion_at: datetime | None = None
+    last_successful_sync: datetime | None = None
     document_count: int = 0
 
     model_config = {"from_attributes": True}
@@ -106,6 +109,7 @@ class IngestionRunOut(BaseModel):
     processed: int
     inserted: int
     updated: int
+    skipped: int = 0
     duplicates: int
     failed: int
     message: str | None = None
@@ -120,6 +124,7 @@ class IngestionErrorOut(BaseModel):
     run_id: str
     source_id: str
     document_id: str | None = None
+    stage: str | None = None
     error_type: str
     error_message: str
     created_at: datetime

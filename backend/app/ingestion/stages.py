@@ -1,0 +1,11 @@
+"""Ingestion pipeline stages — used in logs and ingestion_errors.stage."""
+
+DISCOVER = "DISCOVER"
+FETCH = "FETCH"
+PARSE = "PARSE"
+NORMALIZE = "NORMALIZE"
+VALIDATE = "VALIDATE"
+DEDUPE = "DEDUPE"
+PERSIST = "PERSIST"
+INDEX = "INDEX"
+REPORT = "REPORT"

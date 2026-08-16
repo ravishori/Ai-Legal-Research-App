@@ -74,6 +74,8 @@ class RawDocument(Base):
     source_id: Mapped[str] = mapped_column(ForeignKey("sources.id"), nullable=False)
     source_document_id: Mapped[str] = mapped_column(String(255), nullable=False)
     payload_json: Mapped[str] = mapped_column(Text, nullable=False)
+    content_type: Mapped[str | None] = mapped_column(String(64), nullable=True, default="application/json")
+    content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     legal_document: Mapped[LegalDocument | None] = relationship(back_populates="raw_documents")

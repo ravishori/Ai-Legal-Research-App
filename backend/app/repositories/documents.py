@@ -29,6 +29,8 @@ class SourceRepository:
         existing.adapter_name = source.adapter_name
         existing.adapter_version = source.adapter_version
         existing.access_method = source.access_method
+        existing.base_url = source.base_url
+        existing.enabled = source.enabled
         existing.automated_access = source.automated_access
         existing.notes = source.notes
         self.db.flush()

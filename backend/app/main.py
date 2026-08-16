@@ -1,3 +1,4 @@
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -30,9 +31,10 @@ def create_app() -> FastAPI:
             "Multi-source legal document aggregation and SQLite FTS5 search. "
             "This is a data + search proof of concept. No AI/RAG is included."
         ),
-        version="0.1.0",
+        version="0.2.0",
         lifespan=lifespan,
     )
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
