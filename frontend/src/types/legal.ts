@@ -73,6 +73,7 @@ export type IngestionRun = {
   processed: number;
   inserted: number;
   updated: number;
+  skipped: number;
   duplicates: number;
   failed: number;
   message: string | null;

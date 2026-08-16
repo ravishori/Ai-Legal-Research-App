@@ -90,7 +90,7 @@ export function IngestionPage() {
             </p>
             <p>
               Discovered {run.discovered} · Processed {run.processed} · Inserted {run.inserted} · Updated {run.updated} ·
-              Duplicates {run.duplicates} · Failed {run.failed}
+              Duplicates {run.duplicates} · Skipped {run.skipped ?? 0} · Failed {run.failed}
             </p>
             {run.message && <p>{run.message}</p>}
           </li>

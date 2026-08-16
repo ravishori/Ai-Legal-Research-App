@@ -40,6 +40,12 @@ def test_parse_and_normalize_lists():
     parsed = parse_raw_document(raw)
     normalized = normalize_document(parsed, adapter_name="Test", adapter_version="0.1.0")
     assert "IPC" in normalized["acts"]
+    from app.ingestion.hashing import content_hash as digest
+
+    normalized["source_id"] = "sample"
+    normalized["source_url"] = "https://example.invalid/x"
+    normalized["is_sample"] = True
+    normalized["content_hash"] = digest(normalized)
     validated = validate_document(normalized)
     assert validated["date_of_judgment"].isoformat() == "2020-01-01"
 
@@ -48,10 +54,14 @@ def test_validate_requires_text():
     with pytest.raises(ValidationError):
         validate_document(
             {
+                "source_id": "sample",
                 "source_document_id": "x",
                 "document_type": "judgment",
                 "title": "T",
                 "document_text": "  ",
+                "source_url": "https://example.invalid/x",
+                "content_hash": "abc",
+                "is_sample": True,
             }
         )
 

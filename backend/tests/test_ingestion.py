@@ -36,8 +36,9 @@ def test_reingestion_detects_duplicates(db_session):
     first = service.ingest_source(adapter)
     second = service.ingest_source(adapter)
     assert first.inserted >= 30
-    assert second.duplicates == first.inserted
+    assert second.skipped == first.inserted
     assert second.inserted == 0
+    assert second.duplicates == 0
 
 
 def test_bad_document_does_not_abort_run(db_session):

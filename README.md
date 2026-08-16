@@ -129,17 +129,19 @@ Then search again. The source of truth is schema + seed JSON + seed script, not 
 ## Add a new source adapter
 
 1. Implement `LegalSourceAdapter` in `backend/app/ingestion/adapters/`.
-2. Register it in `backend/app/ingestion/adapters/registry.py`.
-3. Document access method and status in `docs/DATA-SOURCE-MATRIX.md`.
-4. Mark status `NOT CONNECTED` until access is verified as legitimate.
-5. Add tests. Do not fabricate ingestion success.
+3. Register it in `SourceRegistry` (`backend/app/ingestion/adapters/registry.py`).
+4. Document access method and status in `docs/DATA-SOURCE-MATRIX.md`.
+5. Mark status `NOT CONNECTED` until access is verified as legitimate.
+6. Add tests. Do not fabricate ingestion success.
+
+See `docs/INGESTION.md` for pipeline stages, hashing, and re-ingestion.
 
 ## Acceptance checks
 
 1. Seed → start API + UI → search `498A` → open a document → see SAMPLE provenance.
 2. Delete `data/legal_search.db` → seed again → search still works.
-3. Run sample ingestion a second time → duplicates reported, no extra copies.
+3. Run sample ingestion a second time → records are **skipped**, document count stays 42.
 
-## What is not in Phase 1
+## What is not in Phase 1–2
 
-PostgreSQL, vector search, Elasticsearch, OpenAI/Gemini/Claude, RAG, authentication, SCC Online, Manupatra.
+PostgreSQL, vector search, Elasticsearch, live court/India Code ingestion, OpenAI/Gemini/Claude, RAG, authentication, SCC Online, Manupatra.

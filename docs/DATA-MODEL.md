@@ -14,6 +14,14 @@ Normalized `legal_documents` fields (nullable when the source does not provide t
 - flags: `is_sample`, `duplicate_of_id`
 - timestamps: `created_at`, `updated_at`
 
+`raw_documents` stores source JSON (`payload_json`, `content_type`, `content_hash`) separately from normalized rows.
+
+`sources` includes `base_url`, `enabled`, `last_successful_sync`.
+
+`ingestion_runs` includes `skipped` (unchanged re-ingest). `ingestion_errors.stage` names the failed pipeline stage.
+
+The search API public date field remains `"date"` (internal Python name `result_date`).
+
 Metadata is never invented. Missing source fields stay null.
 
 Sample records must remain labeled **SAMPLE / TEST DATA**.
