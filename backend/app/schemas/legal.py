@@ -1,6 +1,7 @@
-from datetime import date, datetime
+from datetime import date as Date
+from datetime import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class SourceOut(BaseModel):
@@ -25,8 +26,8 @@ class DocumentListItem(BaseModel):
     court: str | None = None
     citation: str | None = None
     document_type: str
-    date_of_judgment: date | None = None
-    date_of_order: date | None = None
+    date_of_judgment: Date | None = None
+    date_of_order: Date | None = None
     source_name: str
     is_sample: bool
 
@@ -45,8 +46,8 @@ class DocumentOut(BaseModel):
     court: str | None = None
     bench: str | None = None
     judges: str | None = None
-    date_of_judgment: date | None = None
-    date_of_order: date | None = None
+    date_of_judgment: Date | None = None
+    date_of_order: Date | None = None
     petitioner: str | None = None
     respondent: str | None = None
     acts: str | None = None
@@ -70,16 +71,18 @@ class DocumentOut(BaseModel):
 
 
 class SearchResultItem(BaseModel):
+    model_config = ConfigDict(populate_by_name=True, serialize_by_alias=True)
+
     id: str
     title: str
     court: str | None = None
-    date: date | None = None
+    result_date: Date | None = Field(default=None, alias="date", serialization_alias="date")
     citation: str | None = None
     document_type: str
     snippet: str | None = None
     source_name: str
     is_sample: bool
-    relevance: float = Field(description="BM25 rank (lower is better for SQLite bm25)")
+    relevance: float = Field(description="BM25 rank (higher is better; derived from SQLite bm25)")
 
 
 class SearchResponse(BaseModel):

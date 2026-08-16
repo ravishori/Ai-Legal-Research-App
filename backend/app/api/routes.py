@@ -123,7 +123,7 @@ def search(
             id=hit.document.id,
             title=hit.document.title,
             court=hit.document.court,
-            date=hit.document.date_of_judgment or hit.document.date_of_order,
+            result_date=hit.document.date_of_judgment or hit.document.date_of_order,
             citation=hit.document.citation,
             document_type=hit.document.document_type,
             snippet=hit.snippet or (hit.document.summary or "")[:240],

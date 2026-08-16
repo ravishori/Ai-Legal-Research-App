@@ -24,6 +24,8 @@ def test_search_498a(client):
     first = body["results"][0]
     assert "source_name" in first
     assert "relevance" in first
+    assert "date" in first
+    assert "result_date" not in first
 
 
 def test_search_phrase_and_filters(client):

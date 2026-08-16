@@ -71,3 +71,26 @@ def test_content_hash_stable():
     other = dict(doc)
     other["document_text"] = "hello!"
     assert content_hash(doc) != content_hash(other)
+
+
+def test_search_result_schema_does_not_shadow_date_type():
+    """Regression: a field named `date` used to make `date | None` evaluate as None | None."""
+    from datetime import date as DateType
+
+    from app.schemas.legal import SearchResultItem
+
+    item = SearchResultItem(
+        id="sample-id",
+        title="[SAMPLE / TEST DATA] Regression",
+        result_date=DateType(2024, 1, 18),
+        document_type="judgment",
+        source_name="Sample/Test Dataset",
+        is_sample=True,
+        relevance=1.25,
+    )
+    payload = item.model_dump(by_alias=True)
+    assert payload["date"] == DateType(2024, 1, 18)
+    assert "result_date" not in payload
+    json_payload = item.model_dump(mode="json", by_alias=True)
+    assert json_payload["date"] == "2024-01-18"
+
