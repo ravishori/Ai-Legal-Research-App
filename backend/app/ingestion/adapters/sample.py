@@ -8,10 +8,10 @@ from app.core.config import SEED_DIR
 from app.ingestion.adapters.base import LegalSourceAdapter
 
 
-class SampleLocalAdapter(LegalSourceAdapter):
-    """Fully functional Phase-1 source: local SAMPLE / TEST DATA JSON files."""
+class SampleLegalAdapter(LegalSourceAdapter):
+    """CONNECTED local SAMPLE / TEST DATA source. Does not insert into SQLite."""
 
-    adapter_version = "0.1.0"
+    adapter_version = "0.2.0"
 
     def __init__(self, seed_dir: Path | None = None) -> None:
         self.seed_dir = seed_dir or SEED_DIR
@@ -20,7 +20,7 @@ class SampleLocalAdapter(LegalSourceAdapter):
         return "sample"
 
     def source_name(self) -> str:
-        return "Sample/Test Dataset"
+        return "Sample Legal Dataset"
 
     def source_type(self) -> str:
         return "sample"
@@ -31,8 +31,11 @@ class SampleLocalAdapter(LegalSourceAdapter):
     def access_method(self) -> str:
         return "local JSON seed files"
 
+    def base_url(self) -> str | None:
+        return str(self.seed_dir)
+
     def notes(self) -> str:
-        return "Synthetic SAMPLE / TEST DATA only. Not real court judgments."
+        return "Synthetic SAMPLE / TEST DATA only. Not real court judgments. No network access."
 
     def discover(self, query: str | None = None) -> Iterable[dict[str, Any]]:
         records = []
@@ -60,7 +63,10 @@ class SampleLocalAdapter(LegalSourceAdapter):
         data.setdefault("is_sample", True)
         data.setdefault("adapter_name", self.__class__.__name__)
         data.setdefault("adapter_version", self.adapter_version)
-        title = data.get("title") or "Untitled sample document"
-        if "SAMPLE / TEST DATA" not in title.upper() and "SAMPLE" not in title.upper():
+        title = (data.get("title") or "").strip()
+        if title and "SAMPLE" not in title.upper():
             data["title"] = f"[SAMPLE / TEST DATA] {title}"
         return data
+
+
+SampleLocalAdapter = SampleLegalAdapter
